@@ -6,6 +6,11 @@ to be retrained with the same cadence, necessitating an end-to-end pipeline that
 
 In this project you will build such a pipeline.
 
+## Project Submission Links
+
+- **GitHub Repository:** [Completed ML Pipeline Project](https://github.com/nomisj/Project-Build-an-ML-Pipeline-Starter)
+- **Weights & Biases Project:** [NYC Airbnb ML Pipeline](https://forge.coreweave.com/wandb/nomijones-s-western-governors-university/nyc_airbnb)
+
 ## Table of contents
 
 - [Preliminary steps](#preliminary-steps)
