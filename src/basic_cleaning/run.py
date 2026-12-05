@@ -13,7 +13,20 @@ logger = logging.getLogger()
 
 # DO NOT MODIFY
 def go(args):
+    """
+    Download, clean, and export the rental dataset to Weights & Biases.
 
+    Remove price outliers, convert review dates to datetime, and
+    filter properties outside the valid NYC geographic boundaries.
+
+    Args:
+        args (argparse.Namespace): Parsed command-line arguments
+            containing the input artifact, output artifact details,
+            and minimum and maximum acceptable rental prices.
+
+    Returns:
+        None
+    """
     run = wandb.init(
         project="nyc_airbnb",
         job_type="basic_cleaning",

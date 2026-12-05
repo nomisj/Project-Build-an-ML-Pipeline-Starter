@@ -39,7 +39,22 @@ logger = logging.getLogger()
 
 
 def go(args):
+    """
+    Train, evaluate, and export a Random Forest regression model.
 
+    Download the training and validation dataset from Weights & Biases,
+    build and fit the inference pipeline, evaluate model performance,
+    and export the trained model using MLflow.
+
+    Args:
+        args (argparse.Namespace): Parsed command-line arguments
+            containing the dataset artifact, validation split size,
+            random seed, stratification column, Random Forest
+            configuration, TF-IDF feature limit, and output artifact.
+
+    Returns:
+        None
+    """
     run = wandb.init(job_type="train_random_forest")
     run.config.update(args)
 
@@ -132,6 +147,19 @@ def go(args):
 
 
 def plot_feature_importance(pipe, feat_names):
+    """
+    Generate a bar chart of Random Forest feature importances.
+
+    Combine the TF-IDF feature importances into a single text
+    feature importance for visualization.
+
+    Args:
+        pipe (Pipeline): The fitted scikit-learn inference pipeline.
+        feat_names (list): Names of the processed input features.
+
+    Returns:
+        matplotlib.figure.Figure: The feature importance plot.
+    """
     # We collect the feature importance for all non-nlp features first
     feat_imp = pipe["random_forest"].feature_importances_[: len(feat_names)-1]
     # For the NLP feature we sum across all the TF-IDF dimensions into a global
@@ -148,6 +176,22 @@ def plot_feature_importance(pipe, feat_names):
 
 
 def get_inference_pipeline(rf_config, max_tfidf_features):
+    """
+    Build a preprocessing and Random Forest regression pipeline.
+
+    Prepare categorical, numerical, date, and text features
+    before passing them to the Random Forest regressor.
+
+    Args:
+        rf_config (dict): Configuration parameters for the
+            Random Forest regressor.
+        max_tfidf_features (int): Maximum number of TF-IDF
+            features extracted from the property name.
+
+    Returns:
+        tuple: The scikit-learn inference pipeline and a list
+            of processed feature names.
+    """
     # Let's handle the categorical features first
     # Ordinal categorical are categorical values for which the order is meaningful, for example
     # for room type: 'Entire home/apt' > 'Private room' > 'Shared room'
@@ -238,7 +282,7 @@ def get_inference_pipeline(rf_config, max_tfidf_features):
 
 if __name__ == "__main__":
 
-    parser = argparse.ArgumentParser(description="Basic cleaning of dataset")
+    parser = argparse.ArgumentParser(description="Train, evaluate, and export a Random Forest regression model")
 
     parser.add_argument(
         "--trainval_artifact",
@@ -270,8 +314,8 @@ if __name__ == "__main__":
 
     parser.add_argument(
         "--rf_config",
-        help="Random forest configuration. A JSON dict that will be passed to the "
-        "scikit-learn constructor for RandomForestRegressor.",
+        type=str,
+        help="Path to the JSON file containing the Random Forest configuration.",
         default="{}",
     )
 
